@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Game Hub - Play All Your Favorite Games</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-gamepad"></i>
+                <h1>Happy Game Hub</h1>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#games" class="nav-link">Games</a>
+                <a href="#categories" class="nav-link">Categories</a>
+                <a href="#about" class="nav-link">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2>Welcome to Happy Game Hub</h2>
+                    <p>Discover and play hundreds of amazing games all in one place!</p>
+                    <div class="search-bar">
+                        <input type="text" id="gameSearch" placeholder="Search for games...">
+                        <button id="searchBtn"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="games" class="games-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Featured Games</h2>
+                    <div class="category-filter">
+                        <button class="filter-btn active" data-category="all">All</button>
+                        <button class="filter-btn" data-category="arcade">Arcade</button>
+                        <button class="filter-btn" data-category="puzzle">Puzzle</button>
+                        <button class="filter-btn" data-category="action">Action</button>
+                        <button class="filter-btn" data-category="strategy">Strategy</button>
+                    </div>
+                </div>
+
+                <div class="games-grid" id="gamesGrid">
+                    <!-- Games will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <section id="categories" class="categories-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Game Categories</h2>
+                    <p>Browse games by category and discover your next favorite game!</p>
+                </div>
+                
+                <div class="categories-grid">
+                    <!-- Arcade Games Category -->
+                    <div class="category-card" data-category="arcade">
+                        <div class="category-header">
+                            <div class="category-icon">🎮</div>
+                            <h3>Arcade Games</h3>
+                            <span class="game-count">4 Games</span>
+                        </div>
+                        <div class="category-description">
+                            <p>Classic arcade-style games perfect for quick gaming sessions and nostalgic fun. Fast-paced action and simple controls.</p>
+                        </div>
+                        <div class="category-games">
+                            <div class="mini-game-card" data-game="snake">
+                                <div class="mini-game-icon">🐍</div>
+                                <span class="mini-game-name">Snake</span>
+                            </div>
+                            <div class="mini-game-card" data-game="pong">
+                                <div class="mini-game-icon">🏓</div>
+                                <span class="mini-game-name">Pong</span>
+                            </div>
+                            <div class="mini-game-card" data-game="pacman">
+                                <div class="mini-game-icon">👻</div>
+                                <span class="mini-game-name">Pac-Man</span>
+                            </div>
+                            <div class="mini-game-card" data-game="frogger">
+                                <div class="mini-game-icon">🐸</div>
+                                <span class="mini-game-name">Frogger</span>
+                            </div>
+                        </div>
+                        <button class="category-btn" onclick="gameHub.filterByCategory('arcade')">
+                            <i class="fas fa-play"></i> Play Arcade Games
+                        </button>
+                    </div>
+
+                    <!-- Puzzle Games Category -->
+                    <div class="category-card" data-category="puzzle">
+                        <div class="category-header">
+                            <div class="category-icon">🧩</div>
+                            <h3>Puzzle Games</h3>
+                            <span class="game-count">7 Games</span>
+                        </div>
+                        <div class="category-description">
+                            <p>Brain-teasing challenges that will test your logic, memory, and problem-solving skills. Perfect for mental exercise.</p>
+                        </div>
+                        <div class="category-games">
+                            <div class="mini-game-card" data-game="tictactoe">
+                                <div class="mini-game-icon">⭕</div>
+                                <span class="mini-game-name">Tic Tac Toe</span>
+                            </div>
+                            <div class="mini-game-card" data-game="memory">
+                                <div class="mini-game-icon">🧠</div>
+                                <span class="mini-game-name">Memory</span>
+                            </div>
+                            <div class="mini-game-card" data-game="tetris">
+                                <div class="mini-game-icon">🧩</div>
+                                <span class="mini-game-name">Tetris</span>
+                            </div>
+                            <div class="mini-game-card" data-game="sudoku">
+                                <div class="mini-game-icon">🔢</div>
+                                <span class="mini-game-name">Sudoku</span>
+                            </div>
+                            <div class="mini-game-card" data-game="hangman">
+                                <div class="mini-game-icon">🪢</div>
+                                <span class="mini-game-name">Hangman</span>
+                            </div>
+                            <div class="mini-game-card" data-game="wordsearch">
+                                <div class="mini-game-icon">🔍</div>
+                                <span class="mini-game-name">Word Search</span>
+                            </div>
+                            <div class="mini-game-card" data-game="2048">
+                                <div class="mini-game-icon">🔢</div>
+                                <span class="mini-game-name">2048</span>
+                            </div>
+                        </div>
+                        <button class="category-btn" onclick="gameHub.filterByCategory('puzzle')">
+                            <i class="fas fa-play"></i> Play Puzzle Games
+                        </button>
+                    </div>
+
+                    <!-- Strategy Games Category -->
+                    <div class="category-card" data-category="strategy">
+                        <div class="category-header">
+                            <div class="category-icon">♟️</div>
+                            <h3>Strategy Games</h3>
+                            <span class="game-count">2 Games</span>
+                        </div>
+                        <div class="category-description">
+                            <p>Think strategically and plan your moves carefully. These games require foresight and tactical thinking to master.</p>
+                        </div>
+                        <div class="category-games">
+                            <div class="mini-game-card" data-game="ludo">
+                                <div class="mini-game-icon">🎲</div>
+                                <span class="mini-game-name">Ludo</span>
+                            </div>
+                            <div class="mini-game-card" data-game="chess">
+                                <div class="mini-game-icon">♟️</div>
+                                <span class="mini-game-name">Chess</span>
+                            </div>
+                        </div>
+                        <button class="category-btn" onclick="gameHub.filterByCategory('strategy')">
+                            <i class="fas fa-play"></i> Play Strategy Games
+                        </button>
+                    </div>
+
+                    <!-- Action Games Category -->
+                    <div class="category-card" data-category="action">
+                        <div class="category-header">
+                            <div class="category-icon">⚡</div>
+                            <h3>Action Games</h3>
+                            <span class="game-count">2 Games</span>
+                        </div>
+                        <div class="category-description">
+                            <p>Fast-paced gameplay with exciting challenges. Test your reflexes and quick decision-making skills.</p>
+                        </div>
+                        <div class="category-games">
+                            <div class="mini-game-card" data-game="breakout">
+                                <div class="mini-game-icon">🧱</div>
+                                <span class="mini-game-name">Breakout</span>
+                            </div>
+                            <div class="mini-game-card" data-game="spaceinvaders">
+                                <div class="mini-game-icon">👾</div>
+                                <span class="mini-game-name">Space Invaders</span>
+                            </div>
+                        </div>
+                        <button class="category-btn" onclick="gameHub.filterByCategory('action')">
+                            <i class="fas fa-play"></i> Play Action Games
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>About Happy Game Hub</h2>
+                </div>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Welcome to the Ultimate Gaming Experience!</h3>
+                        <p>Happy Game Hub is a comprehensive web-based gaming platform that brings together a diverse collection of classic and modern games in one convenient location. Whether you're a casual gamer looking for a quick puzzle fix or a strategy enthusiast seeking challenging gameplay, Happy Game Hub has something for everyone.</p>
+                        
+                        <div class="features-grid">
+                            <div class="feature-item">
+                                <i class="fas fa-gamepad"></i>
+                                <h4>15+ Games</h4>
+                                <p>From classic arcade games to brain-teasing puzzles</p>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-mobile-alt"></i>
+                                <h4>Cross-Platform</h4>
+                                <p>Play seamlessly on desktop, tablet, or mobile</p>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-trophy"></i>
+                                <h4>Score Tracking</h4>
+                                <p>Track your progress and compete with yourself</p>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-puzzle-piece"></i>
+                                <h4>Multiple Categories</h4>
+                                <p>Arcade, Puzzle, Strategy, and Action games</p>
+                            </div>
+                        </div>
+
+                        <h3>Our Game Collection</h3>
+                        <div class="game-categories">
+                            <div class="category-info">
+                                <h4>🎮 Arcade Games</h4>
+                                <p>Classic arcade-style games including Snake, Pong, Breakout, and more. Perfect for quick gaming sessions and nostalgic fun.</p>
+                            </div>
+                            <div class="category-info">
+                                <h4>🧩 Puzzle Games</h4>
+                                <p>Brain-teasing challenges like Tetris, Tic-Tac-Toe, Memory Game, and Sudoku. Exercise your mind while having fun.</p>
+                            </div>
+                            <div class="category-info">
+                                <h4>♟️ Strategy Games</h4>
+                                <p>Think strategically with Chess, Ludo, and other strategy games. Plan your moves and outsmart your opponents.</p>
+                            </div>
+                            <div class="category-info">
+                                <h4>⚡ Action Games</h4>
+                                <p>Fast-paced gameplay with Breakout, Space Invaders, and other action-packed adventures.</p>
+                            </div>
+                        </div>
+
+                        <div class="about-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">15+</span>
+                                <span class="stat-label">Games Available</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">4</span>
+                                <span class="stat-label">Game Categories</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">100%</span>
+                                <span class="stat-label">Free to Play</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">24/7</span>
+                                <span class="stat-label">Available</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Game Modal -->
+    <div id="gameModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-header">
+                <h2 id="modalGameTitle">Game Title</h2>
+                <p id="modalGameDescription">Game description</p>
+            </div>
+            <div class="modal-body">
+                <div class="game-container" id="gameContainer">
+                    <!-- Game will be loaded here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="restartGame" class="btn btn-secondary">Restart</button>
+                <button id="closeGame" class="btn btn-primary">Close Game</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Happy Game Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="games.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
